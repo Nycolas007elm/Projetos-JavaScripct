@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <h1>Cadastro</h1>
+        <form action=""><input type="text" id="nome" placeholder="Nome">
+            <input type="cpf" id="cpf" placeholder="CPF">
+            <input type="password" id="senha" placeholder="Senha">
+            <input type="password" id="senhac" placeholder="Conf. Senha">
+            <button type="button" onclick="salvar()">
+                Enviar
+            </button>
+        </form>
+        <a href="./login.html">fazer login</a>
+    </div>
+    <script>
+
+        async function salvar() {
+
+            let s = document.getElementById("senha").value
+            let sc = document.getElementById("senhac").value
+            let n = document.getElementById("nome").value
+            let c = document.getElementById("cpf").value
+
+            if (s !== sc) {
+                alert("As senhas não coincidem")
+                return
+            }
+
+            let user = {
+                nome: n,
+                cpf: c,
+                senha: s
+            }
+
+
+
+            const resposta = await fetch('http://localhost:3000/usuarios', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(user)
+            })
+
+            const dados = await resposta.json()
+
+        }
+
+    </script>
+
+</body>
+
+</html>

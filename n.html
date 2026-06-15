@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <form action="">
+            <input type="text" id="titulo" placeholder="Título">
+            <input type="text" id="nota" placeholder="Anotação">
+            <button type="button" onclick="salvar()">salvar</button>
+        </form>
+    </div>
+    <script>
+        async function salvar() {
+            let t = document.getElementById("titulo").value
+            let no = document.getElementById("nota").value
+            let I = localStorage.getItem("id")
+            let n = {
+                "titulo": t,
+                "anotacao": no,
+                "is": I
+            }
+            console.log(n)
+            const resposta = await fetch('http://localhost:3000/notas', {
+                method: 'POST',
+                headers: {
+                    'content-type': 'application/json'
+                },
+                body: JSON.stringify(n)
+            })
+            const dados = await resposta.json()
+            window.location.href = 'index.html'
+        }
+    </script>
+</body>
+
+</html>

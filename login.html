@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <form action="">
+            <h1>Login</h1>
+            <input type="cpf" id="cpf" placeholder="CPF">
+            <input type="password" id="senha" placeholder="Senha">
+            <button type="button" onclick="entrar()">enviar</button>
+        </form>
+        <p>fazer <a href="./cadastro.html">cadastro</a></p>
+    </div>
+    <script>
+        async function entrar() {
+        let c = document.getElementById("cpf").value
+        let s = document.getElementById("senha").value
+
+        let res = await fetch('http://localhost:3000/usuarios')
+
+        let users = await res.json()
+
+        console.log(users);
+
+        for(let i = 0;i<users.length;i++){
+            if(users[i].cpf===c&&users[i].senha===s){
+                localStorage.setItem("id",users[i].id)
+                localStorage.setItem("nome",users[i].nome)
+
+                window.location.href = "index.html"
+            }
+        }
+        }
+        
+    </script>
+</body>
+</html>

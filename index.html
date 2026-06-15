@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>Ola <span id="usuario"></span></h1>
+        <button type="button" onclick="sair()">sair </button>
+        <button type="button" onclick="add()">adicionar nota</button>
+    </div>
+    <div>
+        <table>
+            <thead>
+                <th>anotação</th>
+                <th>titulo</th>
+            </thead>
+            <tbody id="notação">
+                
+            </tbody>
+        </table>
+    </div>
+    
+    <script>
+        
+        let n = localStorage.getItem("nome")
+        let i = localStorage.getItem("id")
+
+        let span = document.getElementById("usuario")
+        if(!i){
+            window.location.href = "login.html"
+        }
+        span.innerHTML = n
+
+        function sair(){
+            localStorage.removeItem("nome")
+            localStorage.removeItem("id")
+            window.location.href = "login.html"
+        }
+
+        async function add(){
+            window.location.href = "n.html"
+        }
+        async function cd(){
+            
+            let t = document.getElementById("notação")
+            let res = await fetch(`http://localhost:3000/notas?is=${i}`)
+            let notes = await res.json()
+
+            console.log(notes)
+            t.innerHTML=""
+            for(let I = 0 ;I<notes.length;I++){
+                t.innerHTML += `
+                <tr>
+                <td>${notes[I].titulo}</td>    
+                <td>${notes[I].anotacao}</td> 
+                <td>
+                      <button type="button" class="BD" onclick="del('${notes[I].id}')">deletar</button>
+                      <button type="button" class="BE" onclick="edi('${notes[I].id}')">editar</button>  
+                </td>
+                </tr>
+                `
+            }
+        }
+        async function del(m){
+            const resposta = await fetch(`http://localhost:3000/notas/${m}`,{
+            method:'DELETE',
+            
+        })
+        console.log(resposta.status)
+        cd()
+        }
+        async function edi(m){
+        const resposta = await fetch(`http://localhost:3000/notas/${m}`,{
+        method:'DELETE', 
+        })
+        console.log(resposta.status)
+        cd()
+            window.location.href = `n.html`
+        }
+        cd()
+    </script>   
+    
+</body>
+</html>

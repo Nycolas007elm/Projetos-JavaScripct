@@ -1,0 +1,49 @@
+{
+  "usuarios": [
+    {
+      "nome": "1",
+      "cpf": "1",
+      "senha": "1",
+      "id": "R1JCwYq2lQY"
+    },
+    {
+      "nome": "1",
+      "cpf": "2",
+      "senha": "2",
+      "id": "ZRq6DyRsBNU"
+    },
+    {
+      "nome": "1",
+      "cpf": "2",
+      "senha": "3",
+      "id": "frF47pB9gyM"
+    },
+    {
+      "nome": "nyc",
+      "cpf": "059",
+      "senha": "n",
+      "id": "rkHLn5yh_O0"
+    },
+    {
+      "nome": "'",
+      "cpf": "'",
+      "senha": "'",
+      "id": "5yM-LoC4Ok8"
+    }
+  ],
+  "notas": [
+    {
+      "titulo": "sdasda",
+      "anotacao": "adsdasd",
+      "is": "5yM-LoC4Ok8",
+      "id": "RSPucg5R_zI"
+    },
+    {
+      "titulo": "sadasd",
+      "anotacao": "dsadsad",
+      "is": "rkHLn5yh_O0",
+      "id": "Zo2VrLGFGxM"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
